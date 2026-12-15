@@ -1,0 +1,93 @@
+.launch, .panel {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  margin: 0;
+  box-shadow: 0 12px 42px #0003;
+}
+.launch, .top, .user, .composer button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.launch, .top button, .composer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.launch {
+  z-index: 6;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--paper);
+}
+.launch:hover, .composer button:enabled:hover {
+  background: var(--accent);
+}
+.panel {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--radius);
+  width: 390px;
+  max-width: 100%;
+  height: min(550px, 100dvh - 48px);
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.panel::backdrop { background: #0003 }
+.inner {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+}
+.top, .note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top { padding: 15px 12px 15px 20px }
+.top strong { font-size: 17px }
+.top small { display: block; font-size: 12px }
+.top button:hover { outline: 1px solid currentColor }
+.history { overflow-y: auto; overscroll-behavior: contain; padding: 20px }
+.history p { margin-bottom: 12px; overflow-wrap: anywhere }
+.assistant, .user {
+  width: fit-content;
+  max-width: 92%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  white-space: pre-line;
+}
+.assistant { background: color-mix(in srgb, var(--paper), var(--ink) 8%) }
+.user { margin-left: auto }
+.suggestions { display: grid; justify-items: start; gap: 8px; margin-top: 20px }
+.suggestions button {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 10px 14px;
+  font-weight: 550;
+  text-align: left;
+}
+.suggestions button:hover { border-color: currentColor; color: var(--accent) }
+.typing { color: var(--muted) }
+.error { color: var(--accent); font-weight: 600 }
+.bottom { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
+.composer { display: flex; align-items: center; gap: 10px }
+.composer input { margin: 0; min-width: 0; font-size: 16px; padding: 10px }
+.composer input::placeholder { color: var(--muted) }
+.composer button { flex-shrink: 0; padding: 0; cursor: pointer }
+.composer button:disabled { background: var(--panel); color: var(--muted); cursor: default }
+.note { margin-top: 12px; color: var(--muted); font-size: 12px; gap: 10px }
+.note a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600 }
+@media (max-width: 450px) {
+  .launch { right: 14px; bottom: max(14px,env(safe-area-inset-bottom)) }
+  .panel { width: 100%; inset: auto 0 0; height: min(620px,100dvh); border-radius: var(--radius) var(--radius) 0 0 }
+}
+@media (max-height: 440px) {
+  .panel { height: 100dvh; bottom: 0 }
+  .top, .bottom { padding-block: 6px }
+  .note { margin-top: 4px }
+}
