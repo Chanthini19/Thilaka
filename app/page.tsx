@@ -1,5 +1,5 @@
 import {Header} from "../components/Header"
-import {Hero,Photo} from "../components/Hero"
+import {Hero} from "../components/Hero"
 import {Entries} from "../components/Entries"
 import {Contact} from "../components/Contact"
 import {profile as p,papers} from "../data/profile"
@@ -10,14 +10,8 @@ export default function Home(){
     <main>
       <Hero/>
       <section className="block-section introduction" id="about">
-        <Photo index={0}/>
-        <div>
-        <h2>About me</h2>
-        <p className="max-w-4xl text-lg md:text-2xl">{p.about}</p>
-        <div className="mt-10 flex flex-wrap gap-8 font-semibold underline underline-offset-8">
-          <a href="#experience">Experience ↓</a><a href="#education">Education ↓</a>
-        </div>
-        </div>
+        <h2>Hello and welcome!</h2>
+        <p>{p.about}</p>
       </section>
       <section className="block-section" id="skills">
         <h2>Skills</h2>
@@ -52,7 +46,7 @@ export default function Home(){
       </section>
       <Contact/>
     </main>
-    <footer className="flex flex-wrap justify-between gap-5 bg-black text-white py-10 px-[8.5vw]">
+    <footer className="flex flex-wrap justify-between gap-5 bg-[#33334d] text-white py-10 px-[8.5vw]">
       <span>© {p.name}</span><a href="#top">Back to top ↑</a>
     </footer>
   </>

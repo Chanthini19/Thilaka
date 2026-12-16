@@ -66,13 +66,5 @@ export const profile: Profile = {
 }
 
 export const papers = ["Skin cancer prediction using CNN", "Predicting nutrition levels among children in northern and southern Tamil Nadu using machine learning"]
-export const chapters = [
-  {id:"about", title:"Introduction", caption:profile.name},
-  {id:"skills", title:"Skills", caption:"Programming, systems and data science"},
-  {id:"research", title:"Research", caption:"Machine learning and networks"},
-  {id:"portfolio", title:"Publications", caption:`${profile.publications.length} papers and ${profile.patents.length} patent applications`},
-  {id:"experience", title:"Experience", caption:"Teaching and mentoring"},
-  {id:"education", title:"Education", caption:"Degrees and professional development"}
-]
-export const navigation = ["About me", "Skills", "Research", "Publications", "Contact me"]
+export const navigation = ["Experience", "Education", "Publications", "Research", "Skills", "About", "Contact"]
 export const anchor = (label:string) => label === "Publications" ? "#portfolio" : "#" + label.toLowerCase().split(" ")[0]

@@ -22,10 +22,7 @@ export function Header(){
     if(e.key==="Escape"&&open){toggle(false);menu.current?.focus()}
   }} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))toggle(false)}}>
     <a href="#top" aria-label={profile.name+" home"} onClick={()=>toggle(false)}>
-      <svg width="38" height="36" viewBox="0 0 58 48" fill="currentColor" aria-hidden="true">
-        <path d="M0 43 19 5h7l18 38h-9l-3-7H16l4-8h8l-6-12L9 43zM30 5h28l-4 8h-6v24l-8-17v-7h-6z"/>
-      </svg>
-      <span>{profile.name}</span>
+      <span className="monogram" aria-hidden="true">A<small>A. Thilaka</small><span>T</span></span>
     </a>
     <div className="flex items-center gap-[1vw]">
       <button ref={menu} className="control menu" aria-label="Menu" aria-expanded={open} aria-controls="navigation" onClick={()=>toggle(!open)}>{open?"✕":"☰"}</button>
